@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Crepes – 50 Qəpik Lənkəran</title>
+  <meta name="description" content="Crepes restoranı – Lənkəran. Şirin və doyumlu kreplər, içkilər, rezervasiya." />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- ===== HEADER / NAV ===== -->
+<header id="header">
+  <div class="header-inner">
+    <div class="logo-wrap" onclick="scrollTo('about')">
+      <img src="logo.png" alt="Crepes Logo" class="logo-img" />
+      <span class="logo-text">Crepes</span>
+    </div>
+    <button class="burger" id="burger" aria-label="Menyu aç">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav id="nav" class="nav-closed">
+    <ul>
+      <li><a href="#about"    onclick="closeNav()">Haqqında</a></li>
+      <li><a href="#menu"     onclick="closeNav()">Menyu</a></li>
+      <li><a href="#gallery"  onclick="closeNav()">Qaleriya</a></li>
+      <li><a href="#reserve"  onclick="closeNav()">Rezervasiya</a></li>
+      <li><a href="#order"    onclick="closeNav()">Sifariş Et</a></li>
+      <li><a href="#faq"      onclick="closeNav()">FAQ</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-content">
+    <img src="logo.png" alt="Crepes" class="hero-logo" />
+    <h1>50 Qəpik Lənkəran</h1>
+    <p>Dadlı kreplər, mehriban atmosfer</p>
+    <a href="#menu" class="btn-primary">Menyuya Bax</a>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="section">
+  <div class="container">
+    <h2 class="section-title">Haqqında</h2>
+
+    <div class="about-card">
+      <img src="logo.png" alt="Crepes Logo" class="about-logo" />
+      <p class="about-desc">Salam, <strong>50 Qəpik Lənkəran</strong>! Biz Lənkəranda ən dadlı şirin və doyumlu kreplər hazırlayırıq. Hər bir krep təzə inqrediyentlərlə, sevgi ilə hazırlanır. Ailəvi atmosferdə lezzetli anlar yaşayın!</p>
+
+      <div class="info-grid">
+        <!-- Contact -->
+        <a href="https://wa.me/994502531989" class="info-item" target="_blank" rel="noopener">
+          <div class="info-icon"><i class="fab fa-whatsapp"></i></div>
+          <div class="info-text">
+            <span class="info-label">Əlaqə</span>
+            <span class="info-val">+994 50 253 19 89</span>
+          </div>
+        </a>
+        <!-- Address -->
+        <a href="https://maps.app.goo.gl/KxRhchVD7wBTEM1b9" class="info-item" target="_blank" rel="noopener">
+          <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="info-text">
+            <span class="info-label">Ünvan</span>
+            <span class="info-val">Lənkəran, Azərbaycan</span>
+          </div>
+        </a>
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/50qepikzeytun_lenkeran?igsh=MTN1NTV5N291NGlucQ==" class="info-item" target="_blank" rel="noopener">
+          <div class="info-icon"><i class="fab fa-instagram"></i></div>
+          <div class="info-text">
+            <span class="info-label">Instagram</span>
+            <span class="info-val">@50qepikzeytun_lenkeran</span>
+          </div>
+        </a>
+        <!-- Hours -->
+        <div class="info-item">
+          <div class="info-icon"><i class="fas fa-clock"></i></div>
+          <div class="info-text">
+            <span class="info-label">İş Saatları</span>
+            <span class="info-val">Hər gün: 09:00 – 22:00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MENU ===== -->
+<section id="menu" class="section section-alt">
+  <div class="container">
+    <h2 class="section-title">Menyu</h2>
+
+    <!-- Category Tabs -->
+    <div class="cat-tabs" id="catTabs">
+      <button class="cat-tab active" onclick="showCat('sweet')">🍓 Şirin Kreplər</button>
+      <button class="cat-tab" onclick="showCat('savory')">🧀 Doyumlu Kreplər</button>
+      <button class="cat-tab" onclick="showCat('drinks')">🥤 İçkilər</button>
+    </div>
+
+    <!-- SWEET CREPES -->
+    <div id="cat-sweet" class="menu-grid active-cat">
+      <!-- Items injected by JS -->
+    </div>
+
+    <!-- SAVORY CREPES -->
+    <div id="cat-savory" class="menu-grid">
+    </div>
+
+    <!-- DRINKS -->
+    <div id="cat-drinks" class="menu-grid">
+    </div>
+  </div>
+</section>
+
+<!-- Product Modal -->
+<div id="modal" class="modal" onclick="closeModal(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModalBtn()"><i class="fas fa-times"></i></button>
+    <img id="modal-img" src="" alt="" class="modal-img" />
+    <h3 id="modal-name"></h3>
+    <p id="modal-ingredients" class="modal-ingredients"></p>
+    <p id="modal-price" class="modal-price"></p>
+    <a id="modal-order" href="#order" class="btn-primary" onclick="closeModalBtn()">Sifariş Et</a>
+  </div>
+</div>
+
+<!-- ===== GALLERY ===== -->
+<section id="gallery" class="section">
+  <div class="container">
+    <h2 class="section-title">Qaleriya</h2>
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- Gallery Lightbox -->
+<div id="lightbox" class="modal" onclick="closeLightbox()">
+  <div class="lightbox-box">
+    <button class="modal-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+</div>
+
+<!-- ===== RESERVATION ===== -->
+<section id="reserve" class="section section-alt">
+  <div class="container">
+    <h2 class="section-title">Rezervasiya</h2>
+    <p class="section-sub">Masanızı əvvəlcədən rezerv edin</p>
+    <form id="reserveForm" class="form-card" onsubmit="submitReservation(event)">
+      <div class="form-group">
+        <label>Adınız *</label>
+        <input type="text" id="r-name" placeholder="Ad Soyad" required />
+      </div>
+      <div class="form-group">
+        <label>Telefon *</label>
+        <input type="tel" id="r-phone" placeholder="+994 XX XXX XX XX" required />
+      </div>
+      <div class="form-group">
+        <label>Neçə nəfər? *</label>
+        <select id="r-persons" required>
+          <option value="">Seçin</option>
+          <option>1 nəfər</option>
+          <option>2 nəfər</option>
+          <option>3 nəfər</option>
+          <option>4 nəfər</option>
+          <option>5+ nəfər</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tarix və saat</label>
+        <input type="datetime-local" id="r-date" />
+      </div>
+      <div class="form-group">
+        <label>Əlavə qeyd</label>
+        <textarea id="r-note" placeholder="Xüsusi istəkləriniz..." rows="3"></textarea>
+      </div>
+      <button type="submit" class="btn-primary btn-full">
+        <i class="fab fa-whatsapp"></i> WhatsApp ilə Göndər
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- ===== ORDER ===== -->
+<section id="order" class="section">
+  <div class="container">
+    <h2 class="section-title">Sifariş Et</h2>
+    <p class="section-sub">Çatdırılma sifarişi verin</p>
+    <form id="orderForm" class="form-card" onsubmit="submitOrder(event)">
+      <div class="form-group">
+        <label>Adınız *</label>
+        <input type="text" id="o-name" placeholder="Ad Soyad" required />
+      </div>
+      <div class="form-group">
+        <label>Telefon *</label>
+        <input type="tel" id="o-phone" placeholder="+994 XX XXX XX XX" required />
+      </div>
+      <div class="form-group">
+        <label>Sifariş *</label>
+        <textarea id="o-order" placeholder="Nə sifariş etmək istəyirsiniz?" rows="3" required></textarea>
+      </div>
+      <div class="form-group">
+        <label>Konum (ünvan)</label>
+        <div class="location-row">
+          <input type="text" id="o-location" placeholder="Ünvanınız..." readonly />
+          <button type="button" class="btn-loc" onclick="getLocation()">
+            <i class="fas fa-crosshairs"></i> Konumu Al
+          </button>
+        </div>
+        <small id="loc-status"></small>
+      </div>
+      <div class="form-group">
+        <label>Əlavə qeyd</label>
+        <textarea id="o-note" placeholder="Xüsusi istəkləriniz..." rows="2"></textarea>
+      </div>
+      <button type="submit" class="btn-primary btn-full">
+        <i class="fab fa-whatsapp"></i> WhatsApp ilə Göndər
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq" class="section section-alt">
+  <div class="container">
+    <h2 class="section-title">Tez-tez verilən suallar</h2>
+    <div class="faq-list" id="faqList">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer id="footer">
+  <div class="container">
+    <img src="logo.png" alt="Crepes" class="footer-logo" />
+    <p>© 2025 50 Qəpik Lənkəran – Crepes</p>
+    <div class="footer-links">
+      <a href="https://wa.me/994502531989" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://www.instagram.com/50qepikzeytun_lenkeran?igsh=MTN1NTV5N291NGlucQ==" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://maps.app.goo.gl/KxRhchVD7wBTEM1b9" target="_blank"><i class="fas fa-map-marker-alt"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
